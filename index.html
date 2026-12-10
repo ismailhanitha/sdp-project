@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EngineTwin</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet" onerror="alert('style.css not found! Put style.css in the SAME folder as index.html and name it exactly style.css (not style.css.txt).')">
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true"><symbol id="drone" viewBox="0 0 300 300">
+ <g stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+  <path d="M150 108 L8 128 L8 144 L150 140 L292 144 L292 128 Z" fill="#f5f8fb"/>
+  <path d="M150 232 L98 262 L98 272 L150 256 L202 272 L202 262 Z" fill="#f5f8fb"/>
+  <path d="M150 18 C163 40 165 100 160 205 L150 262 L140 205 C135 100 137 40 150 18 Z" fill="#fff"/>
+  <path d="M150 60 V200" stroke-opacity=".25"/>
+  <ellipse cx="150" cy="270" rx="28" ry="3" fill="currentColor" stroke="none" opacity=".45"/>
+ </g>
+ <circle cx="22" cy="136" r="5" fill="#f28c28"/><circle cx="278" cy="136" r="5" fill="#138808"/>
+</symbol></svg>
+
+<nav class="navbar navbar-expand-lg fixed-top">
+ <div class="container-xl">
+  <a class="navbar-brand d-flex align-items-center" role="button" data-go="0"><svg class="mini" viewBox="0 0 300 300"><use href="#drone"/></svg>EngineTwin</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse bg-white" id="nav">
+   <ul class="navbar-nav ms-auto">
+    <li class="nav-item"><a class="nav-link" data-go="0">Home</a></li>
+    <li class="nav-item"><a class="nav-link" data-go="1">Features</a></li>
+    <li class="nav-item"><a class="nav-link" data-go="2">Dashboard</a></li>
+    <li class="nav-item"><a class="nav-link" data-go="3">AI Prediction</a></li>
+    <li class="nav-item"><a class="nav-link" data-go="4">Contact</a></li>
+   </ul>
+  </div>
+ </div>
+</nav>
+
+<main class="deck" id="deck">
+ <section class="slide s-hero hero">
+  <div class="container-xl">
+   <div class="row align-items-center g-4">
+    <div class="col-lg-6">
+     <h1 class="display-4 fw-bold mb-3">AI-Enabled Real-Time Digital Twin System</h1>
+     <p>Health monitoring, fault prediction and mission reliability enhancement for aero piston engines used in MALE UAVs. </p>
+     <button class="btn-cta mt-2" data-go="2"><span class="dot"></span>Start engine demo</button>
+    </div>
+    <div class="col-lg-6 text-center">
+     <svg class="hero-art" viewBox="0 0 520 420" role="img" aria-label="MALE UAV flying above clouds">
+      <g fill="#fff" opacity=".92"><ellipse cx="90" cy="335" rx="90" ry="26"/><ellipse cx="150" cy="318" rx="60" ry="30"/><ellipse cx="420" cy="368" rx="100" ry="28"/><ellipse cx="380" cy="348" rx="55" ry="28"/><ellipse cx="450" cy="70" rx="60" ry="14" opacity=".7"/><ellipse cx="60" cy="90" rx="45" ry="11" opacity=".6"/></g>
+      <path d="M20 390 C150 340 260 310 340 240" fill="none" stroke="#0b2545" stroke-opacity=".4" stroke-dasharray="6 8" stroke-width="2"/>
+      <g class="drone-fly"><use href="#drone" x="180" y="20" width="280" height="280" transform="rotate(28 320 160)"/></g>
+     </svg>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="slide">
+  <div class="container-xl">
+   <h2 class="sec-title">Features</h2>
+   <p class="sec-sub">What the system does while the aircraft is flying.</p>
+   <div class="row g-3 feat">
+    <div class="col-md-4"><div class="panel"><h4>Live health scoring</h4><p>Turns multi-sensor telemetry into a 0 to 100 score with clear status bands.</p></div></div>
+    <div class="col-md-4"><div class="panel"><h4>Fault prediction</h4><p>Probability for each known fault, updated every second.</p></div></div>
+    <div class="col-md-4"><div class="panel"><h4>Remaining useful life</h4><p>Projects how many flight hours are left before maintenance is needed.</p></div></div>
+    <div class="col-md-4"><div class="panel"><h4>Sensor fault detection</h4><p>Separates a bad probe from a bad engine, so healthy missions are not aborted.</p></div></div>
+    <div class="col-md-4"><div class="panel"><h4>Maintenance advice</h4><p>Recommended action and inspection window for every detected fault.</p></div></div>
+    <div class="col-md-4"><div class="panel"><h4>Mission reliability</h4><p>Estimates the chance the engine completes the planned mission.</p></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="slide cockpit">
+  <div class="container-xl">
+   <h2 class="sec-title"><svg class="mini" viewBox="0 0 300 300"><use href="#drone"/></svg>Live dashboard</h2>
+   <p class="sec-sub mb-3">Simulated telemetry from a generic Rotax 914 class engine. Inject a fault and watch the twin respond.</p>
+   <div class="row g-3 mb-3">
+    <div class="col-lg-4">
+     <div class="panel text-center">
+      <h3 class="text-start">Engine health score</h3>
+      <div class="gauge" id="gauge"><div><span class="num" id="health">100</span><small class="mute">out of 100</small></div></div>
+      <div class="mt-2"><span class="badge-status" id="status">Healthy</span></div>
+      <div class="row mt-2 g-2">
+       <div class="col-6"><div class="tele ok" id="rulBox"><small>Remaining life</small><div class="num" id="rul">250 h</div></div></div>
+       <div class="col-6"><div class="tele ok" id="relBox"><small>Reliability</small><div class="num" id="rel">99%</div></div></div>
+      </div>
+     </div>
+    </div>
+    <div class="col-lg-8"><div class="panel"><h3>Live telemetry</h3><div class="row g-2" id="teleGrid"></div></div></div>
+   </div>
+   <div class="row g-3">
+    <div class="col-lg-8"><div class="panel"><h3>Temperature and health trend</h3><div class="cwrap"><canvas id="chart"></canvas></div></div></div>
+    <div class="col-lg-4">
+     <div class="panel">
+      <h3>Inject a fault</h3>
+      <div class="d-grid gap-2">
+       <button class="btn btn-fault" data-f="oil">Oil pressure loss</button>
+       <button class="btn btn-fault" data-f="bearing">Bearing wear</button>
+       <button class="btn btn-fault" data-f="turbo">Turbocharger underboost</button>
+       <button class="btn btn-fault" data-f="injector">Injector clogging (cylinder 3)</button>
+       <button class="btn btn-fault" data-f="sensor">EGT probe defect</button>
+       <button class="btn btn-main" id="reset">Reset to healthy</button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="slide">
+  <div class="container-xl">
+   <h2 class="sec-title"><svg class="mini" viewBox="0 0 300 300"><use href="#drone"/></svg>AI prediction</h2>
+   <p class="sec-sub">What the twin believes is wrong, what to do about it, and how urgent it is. Use the previous slide to inject a fault.</p>
+   <div class="row g-3">
+    <div class="col-lg-4"><div class="panel"><h3>Fault prediction</h3><div id="probs"></div></div></div>
+    <div class="col-lg-4">
+     <div class="panel"><h3>Maintenance recommendation</h3>
+      <div class="diag" id="diag"></div>
+      <div class="tele mt-3"><small>Inspection window</small><div class="fs-5" id="win">Next routine inspection in 250 h</div></div>
+     </div>
+    </div>
+    <div class="col-lg-4">
+     <div class="panel"><h3>Alert status</h3>
+      <span class="badge-status mb-3" id="alert">Normal</span>
+      <div class="log" id="log"></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="slide s-white">
+  <div class="container-xl">
+   <h2 class="sec-title"><svg class="mini" viewBox="0 0 300 300"><use href="#drone"/></svg>Ready for takeoff?</h2>
+   <p class="sec-sub">Questions, feedback or a live walkthrough of the twin? Reach the team.</p>
+   <div class="row g-4 align-items-stretch">
+    <div class="col-lg-7">
+     <form id="cform" class="panel form-panel">
+      <div class="row g-3">
+       <div class="col-md-6"><label class="form-label" for="cn">Name</label><input id="cn" class="form-control" placeholder="Your name" required></div>
+       <div class="col-md-6"><label class="form-label" for="ce">Email</label><input id="ce" type="email" class="form-control" placeholder="you@example.com" required></div>
+       <div class="col-12"><label class="form-label" for="cm">Message</label><textarea id="cm" class="form-control" rows="4" placeholder="Write your message" required></textarea></div>
+       <div class="col-12 d-flex align-items-center gap-3"><button class="btn btn-main" type="submit">Send message</button><span id="sent" class="text-success"></span></div>
+      </div>
+     </form>
+    </div>
+    <div class="col-lg-5 align-self-start">
+     <div class="closing">
+      <span class="num">Predict the fault before the flight does.</span>
+      <svg viewBox="0 0 300 200" aria-hidden="true">
+       <path d="M10 185 C90 165 150 140 195 100" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-dasharray="6 8"/>
+       <use href="#drone" x="165" y="20" width="110" height="110" transform="rotate(35 220 75)"/>
+      </svg>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<div class="bar">
+ <button id="prev">&larr; Previous</button>
+ <div class="d-flex align-items-center gap-3"><div class="dots" id="dots"></div><span class="count" id="count">1 / 5</span></div>
+ <button id="next" class="next">Next &rarr;</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="script.js" onerror="alert('script.js not found! Put script.js in the SAME folder as index.html and name it exactly script.js (not script.js.txt).')"></script>
+</body>
+</html>
